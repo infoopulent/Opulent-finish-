@@ -1,0 +1,200 @@
+<!doctype html>
+
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Opulent Finish — Maquillaje Vegano de Lujo</title>
+  <style>
+    :root{
+      --emerald-900:#054f31;
+      --emerald-700:#0a6b49;
+      --emerald-500:#0f8c5e;
+      --gold:#c9a16b;
+      --accent:#e9f7ef;
+      --max-width:1100px;
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Arial;margin:0;color:var(--emerald-900);background:#f3f7f5;}
+    header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:20px;max-width:var(--max-width);margin:auto}
+    .brand h1{margin:0;font-size:24px;color:var(--emerald-900)}
+    nav a{color:var(--emerald-900);text-decoration:none;padding:8px 12px;border-radius:10px;}
+    nav a:hover{background:var(--accent)}
+    .hero{text-align:center;padding:40px;background:linear-gradient(90deg,rgba(5,79,49,0.06),rgba(9,71,49,0.04));border-radius:14px;margin:20px auto;max-width:var(--max-width)}
+    .hero h2{font-size:34px;margin-bottom:10px}
+    .hero p{margin-bottom:18px}
+    .btn{background:var(--emerald-700);color:#fff;padding:10px 18px;border:none;border-radius:12px;cursor:pointer;text-decoration:none;font-weight:600}
+    section{max-width:var(--max-width);margin:40px auto;padding:0 20px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:20px}
+    .product{background:white;padding:20px;border-radius:12px;box-shadow:0 8px 20px rgba(5,79,49,0.05);text-align:center}
+    .icon{font-size:48px;color:var(--emerald-500);margin-bottom:10px}
+    .pname{font-weight:700;font-size:17px;margin:6px 0}
+    .price{color:var(--emerald-700);font-weight:700;margin-bottom:10px}
+    .add{background:var(--emerald-500);color:#fff;padding:8px 12px;border:none;border-radius:10px;cursor:pointer}
+    .aside{background:white;padding:20px;border-radius:12px;box-shadow:0 6px 14px rgba(5,79,49,0.05)}
+    footer{text-align:center;margin-top:40px;padding:20px;color:#234;background:var(--accent);border-radius:12px}
+    .socials a{margin:0 8px;text-decoration:none;color:var(--emerald-700);font-weight:600}
+    .cart-float{position:fixed;bottom:20px;right:20px;background:var(--emerald-700);color:white;border-radius:50%;width:60px;height:60px;display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,0.2)}
+    .cart-count{position:absolute;top:-6px;right:-6px;background:var(--gold);color:white;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:12px;}
+    .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.5);display:none;align-items:center;justify-content:center;padding:20px}
+    .modal{background:white;border-radius:12px;max-width:700px;width:100%;padding:20px;}
+    .close{float:right;font-size:18px;cursor:pointer;border:none;background:none;color:var(--emerald-700)}
+    input,select{width:100%;padding:8px;border-radius:8px;border:1px solid #ccc;margin-bottom:10px}
+  </style>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Opulent Finish</h1>
+      <small>El lujo al alcance de tu belleza · Vegano · Sostenible</small>
+    </div>
+    <nav>
+      <a href="#productos">Tienda</a>
+      <a href="#envios">Envíos</a>
+      <a href="#pagos">Pagos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>  <section class="hero">
+    <h2>Maquillaje de lujo, ético y vegano</h2>
+    <p>Opulent Finish combina la elegancia con el respeto por la naturaleza. Descubre productos diseñados para cuidar tu piel y el planeta.</p>
+    <a href="#productos" class="btn">Explorar productos</a>
+  </section>  <section id="productos">
+    <h3>Productos Destacados</h3>
+    <div class="grid" id="productGrid">
+      <div class="product">
+        <div class="icon" data-lucide="droplet"></div>
+        <div class="pname">Base Flawless</div>
+        <p>Cobertura media-alta, acabado mate natural. Aporta una piel radiante y uniforme.</p>
+        <div class="price">$45.000</div>
+        <button class="add" data-id="1">Añadir</button>
+      </div>
+      <div class="product">
+        <div class="icon" data-lucide="heart"></div>
+        <div class="pname">Labial Velvet</div>
+        <p>Color duradero con textura cremosa, hidratante y sin parabenos.</p>
+        <div class="price">$32.000</div>
+        <button class="add" data-id="2">Añadir</button>
+      </div>
+      <div class="product">
+        <div class="icon" data-lucide="palette"></div>
+        <div class="pname">Paleta Suspiro Rosé</div>
+        <p>12 tonos neutros elegantes, perfectos para looks de día y de noche.</p>
+        <div class="price">$58.000</div>
+        <button class="add" data-id="3">Añadir</button>
+      </div>
+      <div class="product">
+        <div class="icon" data-lucide="sun"></div>
+        <div class="pname">Iluminador Crystal Dus</div>
+        <p>Brillo suave que realza tus facciones con un toque sutil y elegante.</p>
+        <div class="price">$38.000</div>
+        <button class="add" data-id="4">Añadir</button>
+      </div>
+      <div class="product">
+        <div class="icon" data-lucide="pen-tool"></div>
+        <div class="pname">Delineador Eco-Luxe</div>
+        <p>Alta precisión, a prueba de agua y con pigmentos naturales.</p>
+        <div class="price">$29.000</div>
+        <button class="add" data-id="5">Añadir</button>
+      </div>
+    </div>
+  </section>  <section id="envios">
+    <h3>Envíos</h3>
+    <div class="aside">
+      <p>Realizamos envíos a todo Colombia 📦. Los pedidos se procesan dentro de las 24 horas siguientes a la compra.</p>
+      <ul>
+        <li>Envíos nacionales de 2 a 5 días hábiles.</li>
+        <li>Envíos gratuitos por compras superiores a $120.000.</li>
+        <li>Seguimiento del pedido mediante número de guía.</li>
+      </ul>
+    </div>
+  </section>  <section id="pagos">
+    <h3>Métodos de Pago</h3>
+    <div class="aside">
+      <p>Aceptamos varios métodos de pago para tu comodidad:</p>
+      <ul>
+        <li>💳 Tarjeta de crédito o débito (Visa, MasterCard, American Express).</li>
+        <li>🏦 Transferencias bancarias.</li>
+        <li>💵 Pago contra entrega (disponible en algunas regiones).</li>
+      </ul>
+    </div>
+  </section>  <section id="contacto">
+    <h3>Contacto</h3>
+    <div class="aside">
+      <p>📧 <strong>Email:</strong> <a href="mailto:info@opulentfinish.com">info@opulentfinish.com</a></p>
+      <p>📱 <strong>Teléfono:</strong> <a href="tel:+571234567890">+57 123 456 7890</a></p>
+      <p>🌍 <strong>Dirección:</strong> Bogotá, Colombia</p>
+      <div class="socials">
+        <p><strong>Síguenos en redes sociales:</strong></p>
+        <a href="https://facebook.com/opulentfinish" target="_blank">Facebook</a> ·
+        <a href="https://instagram.com/opulentfinish" target="_blank">Instagram</a> ·
+        <a href="https://tiktok.com/@opulentfinish" target="_blank">TikTok</a>
+      </div>
+    </div>
+  </section>  <footer>
+    <p>© 2025 Opulent Finish — Hecho con 💚 y dedicación para realzar tu belleza.</p>
+  </footer>  <!-- Botón flotante del carrito -->  <div class="cart-float" id="openCart">
+    🛒
+    <span class="cart-count" id="cartCount">0</span>
+  </div>  <!-- Modal Carrito -->  <div class="modal-backdrop" id="modal">
+    <div class="modal">
+      <button class="close" id="closeModal">✕</button>
+      <h3>Tu carrito</h3>
+      <div id="cartItems"></div>
+      <p><strong>Total:</strong> <span id="cartTotal">$0</span></p>
+      <h4>Completa tu pedido</h4>
+      <form id="checkoutForm">
+        <input type="text" id="name" placeholder="Nombre completo" required>
+        <input type="text" id="address" placeholder="Dirección" required>
+        <input type="text" id="region" placeholder="Ciudad / Región" required>
+        <input type="tel" id="phone" placeholder="Teléfono" required>
+        <select id="payment" required>
+          <option value="">Método de pago</option>
+          <option>Tarjeta</option>
+          <option>Transferencia</option>
+          <option>Contra entrega</option>
+        </select>
+        <button type="submit" class="btn">Confirmar pedido</button>
+      </form>
+    </div>
+  </div>  <script>
+    lucide.createIcons();
+
+    const cart={};
+    const cartBtn=document.getElementById('openCart');
+    const modal=document.getElementById('modal');
+    const closeModal=document.getElementById('closeModal');
+    const cartCount=document.getElementById('cartCount');
+    const cartItems=document.getElementById('cartItems');
+    const cartTotal=document.getElementById('cartTotal');
+
+    document.querySelectorAll('.add').forEach(b=>b.addEventListener('click',()=>{
+      const id=b.dataset.id;const name=b.parentElement.querySelector('.pname').textContent;const price=parseInt(b.parentElement.querySelector('.price').textContent.replace(/\D/g,''));
+      if(!cart[id])cart[id]={name,price,qty:0};
+      cart[id].qty++;updateCart();
+    }));
+
+    function updateCart(){
+      let total=0,count=0;cartItems.innerHTML='';
+      for(const id in cart){const item=cart[id];
+        total+=item.price*item.qty;count+=item.qty;
+        const div=document.createElement('div');
+        div.innerHTML=`${item.name} x ${item.qty} - $${item.price*item.qty}`;
+        cartItems.appendChild(div);
+      }
+      cartCount.textContent=count;
+      cartTotal.textContent='$'+total;
+    }
+
+    cartBtn.onclick=()=>{modal.style.display='flex'};
+    closeModal.onclick=()=>{modal.style.display='none'};
+    window.onclick=(e)=>{if(e.target==modal)modal.style.display='none'};
+
+    document.getElementById('checkoutForm').onsubmit=(e)=>{
+      e.preventDefault();
+      alert('Pedido confirmado (simulación). ¡Gracias por elegir Opulent Finish!');
+      for(let k in cart) delete cart[k];
+      updateCart();modal.style.display='none';
+    };
+  </script></body>
+</html>
